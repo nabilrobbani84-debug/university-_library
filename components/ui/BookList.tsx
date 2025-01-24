@@ -1,8 +1,23 @@
 import React from 'react'
+interface Props {
+  title: string;
+  books: Book[];
+  containerClassName?: string;
+}
 
-function BookList() {
+function BookList( {title, books, containerClassName }: Props ) {
   return (
-    <div>BookList</div>
+    <section>
+      <h2 className='font-bebas-neue text-4xl text-light-100'>
+        Popular Books
+      </h2>
+      
+      <ul className='book-list'>
+        {books.map((book) => (
+
+        ))}
+      </ul>
+    </section>
   )
 }
 
