@@ -3,7 +3,7 @@ import BookCover from './BookCover';
 
 const BookOverview = ({
   title, 
-  uthor, 
+  author, 
   genre, 
   rating, 
   total_copies, 
@@ -15,7 +15,7 @@ const BookOverview = ({
   return (
     <section className='book-overview'>
       <div className='flex flex-1 flex-col gap-5'>
-        <h1>A Long Book Title</h1>
+        <h1>{title}</h1>
 
         <div className='book-info'>
           <p>
@@ -24,7 +24,7 @@ const BookOverview = ({
 
           <p>
             category : {" "}
-            <span className="font=semibold text-light-200">{author}</span>
+            <span className="font=semibold text-light-200">{genre}</span>
           </p>
 
           <div className='flex flex-row gap-1'>
