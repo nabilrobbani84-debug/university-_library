@@ -12,6 +12,6 @@ const Home = () => (
             books={sampleBooks}
             containerClassName="mt-28"
         />
-    </>;
+    </>
 );
 export default Home;
