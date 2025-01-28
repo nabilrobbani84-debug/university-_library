@@ -3,18 +3,18 @@ import "./globals.css";
 
 import localFont from "next/font/local";
 
-import ibmPlexSans = localFont( {
+const ibmPlexSans = localFont( {
   src : [
-      {path: "./fonts/IBMPlexSans-Regular.woff", weight: "400", style: "normal"},
-      {path: "./fonts/IBMPlexSans-Medium.woff", weight: "500", style: "normal"},
-      {path: "./fonts/IBMPlexSans-SemiBold.woff", weight: "600", style: "normal"},
-      {path: "./fonts/IBMPlexSans-Bold.woff", weight: "700", style: "normal"},
+      {path: "./fonts/IBMPlexSans-Regular.ttf", weight: "400", style: "normal"},
+      {path: "./fonts/IBMPlexSans-Medium.ttf", weight: "500", style: "normal"},
+      {path: "./fonts/IBMPlexSans-SemiBold.ttf", weight: "600", style: "normal"},
+      {path: "./fonts/IBMPlexSans-Bold.ttf", weight: "700", style: "normal"},
   ],
 });
  
 const bebasNeue = localFont({
   src: [
-    { path: "/fonts/BebasNeue-Regulae.ttf", weight: "400", style: "normal" },
+    { path: "/fonts/BebasNeue-Regular.ttf", weight: "400", style: "normal" },
   ],
   variable: "--bebas-neue",
 });
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${ibmPlexSans.class} ${bebasNeue.variable} antialiased`}
+        className={`${ibmPlexSans.className} ${bebasNeue.variable} antialiased`}
       >
         {children}
       </body>
