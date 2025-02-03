@@ -1,6 +1,6 @@
 
-import BookList from "@/components/ui/BookList";
-import BookOverview from "@/components/ui/BookOverview";
+import BookList from "@/components/BookList";
+import BookOverview from "@/components/BookOverview";
 import { sampleBooks } from "@/constants";
 
 const Home = () => (
