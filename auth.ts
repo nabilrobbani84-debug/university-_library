@@ -10,15 +10,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     providers: [
         CredentialsProvider({
-        async authprize(credentials) {
-            if(!credentials?.email || !credentials?.password) {
-                return null;
-            }
+            async authorize(credentials) {
+                if(!credentials?.email || !credentials?.password) {
+                    return null;
+                }
 
-            const user = await db
-                .select()PgSelectBuilder<undefined>
-                .from(users)PgSelectBase<any, any, "single">
-                .where(eq(users.email, credentials.email))
-        },
+                const user = await db
+                    .select()PgSelectBuilder<undefined>
+                    .from(users)PgSelectBase<any, any, "single">
+                    .where(eq(users.email, credentials.email))
+            },
     })];
 });
