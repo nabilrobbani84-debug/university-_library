@@ -14,7 +14,7 @@ interface Book {
     isLoanedBook?: boolean;
 }
 
-nterface AuthCredentials {
+interface AuthCredentials {
     fullName: string;
     email: string;
     universityId: number;
