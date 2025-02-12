@@ -1,16 +1,18 @@
-import AuthForm from '@/components/AuthForm'
-import { signInS  chema } from '@/lib/validations'
 import React from 'react'
+import AuthForm from '@/components/AuthForm';
+import { signUpSchema } from '@/lib/validations';
+import { signUp } from '@/lib/actions/auth';
 
 const page = () => (
   
   <AuthForm
       type="SIGN_IN"
-      schema={signInSchema}
+      schema={signUpSchema}
       defaultValues={{
         email: "",
         password: "",
     }}
+    onSubmit={signUp}
   />
 );
 
