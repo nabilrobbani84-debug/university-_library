@@ -1,7 +1,12 @@
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import Image from 'next/image';
+import { auth } from "@/auth";
 
-const layout = ({children}: {children: ReactNode }) => {
+
+const Layout = async ({children}: {children: ReactNode }) => {
+  const session = await auth();
+
+  if (session) redirect("/sign-in")
   return (
     <main className='auth-container'>
       <section className='auth-form'>
@@ -28,4 +33,4 @@ const layout = ({children}: {children: ReactNode }) => {
   )
 }
 
-export default layout
+export default Layout;
