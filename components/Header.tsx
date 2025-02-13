@@ -1,13 +1,15 @@
 
 "use client";
+import { Avatar, AvatarFallback,} from "@/components"
 
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils"; // Pastikan `cn` tersedia di lokasi ini
 import Image from "next/image";
+import {Session} from "next-auth";
 
-function Header() {
+function Header({ session } : { session: Session }) {
   const pathname = usePathname();
 
   return (
@@ -26,6 +28,15 @@ function Header() {
             )}
           >
             Library
+          </Link>
+        </li>
+        
+        <li>
+          <Link href="/my-profile">
+            <Avatar>
+              <AvatarFallback className="bg-amber-100">{session?.user?.name}</AvatarFallback>
+                {getInitials(ssession?.user.name || "IN")}
+            </Avatar>
           </Link>
         </li>
       </ul>
