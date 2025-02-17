@@ -1,6 +1,6 @@
 
 "use client";
-import { Avatar, AvatarFallback,} from "@/components"
+import { Avatar, AvatarFallback,} from "@/components/Avatar";
 
 import React from "react";
 import Link from "next/link";
@@ -34,8 +34,10 @@ function Header({ session } : { session: Session }) {
         <li>
           <Link href="/my-profile">
             <Avatar>
-              <AvatarFallback className="bg-amber-100">{session?.user?.name}</AvatarFallback>
-                {getInitials(ssession?.user.name || "IN")}
+              <AvatarFallback className="bg-amber-100">
+
+                {getInitials(session?.user?.name || "IN")}
+              </AvatarFallback>
             </Avatar>
           </Link>
         </li>
