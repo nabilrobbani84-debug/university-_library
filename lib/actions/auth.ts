@@ -5,6 +5,9 @@ import { users } from "@/database/schema";
 import { eq } from "drizzle-orm";
 import { hash } from "bcryptjs";
 import { signIn } from "@/auth";
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import ratelimit from "@/lib/ratelimit";
 
 export const signInWithCredentials = async (
     params: Pick<AuthCredentials, "email" | "password">,
@@ -36,6 +39,11 @@ export const signInWithCredentials = async (
 export const signUp = async (params: AuthCredentials) => {
 
     const { fullName, email, universityId, universityCard, password } = params;
+
+    const ip = (await headers().get("x-fowraded-for") || "127.0.0.1");
+    const { success } = await ratelimit.limit(ip);
+
+    if(!success) return redirect('/too-fast');
 
     //Check if the user already exist
     const existingUser = await db
