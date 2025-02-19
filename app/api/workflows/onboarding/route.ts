@@ -1,15 +1,50 @@
+import { db } from "@/database/drizzle";
 import { serve } from "@upstash/workflow/nextjs"
 
+type UserState = 'non-active' | 'active'
+
 type InitialData = {
-  email: string
-}
+  email: string;
+  fullName: string;
+};
+
+const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000
+const THREE_DAYS_IN_MS = 3 * ONE_DAY_IN_MS;
+const THIRTY_DAY_IN_MS = 30 * ONE_DAY_IN_MS;
+
+const getUserState = async (): Promise<UserState> => {
+  const user = await db
+    .select()
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+
+  if (user.length === 0) return "non-active";
+
+  const lastActivityDate = new Date(user[0].lastActivityDate);
+  const now = new Date();
+  const timeDifference = now.getTime() - lastActivityDate.getTime();
+
+  if (
+    timeDifference > THREE_DAYS_IN_MS &&
+    timeDifference < THIRTY_DAY_IN_MS
+  ) {
+    return "non-active";
+  }
+  
+  return "active";
+};
 
 export const { POST } = serve<InitialData>(async (context) => {
   const { email } = context.requestPayload
 
   await context.run("new-signup", async () => {
-    await sendEmail("Welcome to the platform", email)
-  })
+    await sendEmail({
+      email,
+      subject: "Welcome to our platform",
+      message: "Welcome ${fullName}!",
+    });
+  });
 
   await context.sleep("wait-for-3-days", 60 * 60 * 24 * 3)
 
