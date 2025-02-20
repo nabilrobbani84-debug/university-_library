@@ -12,26 +12,26 @@ const qstashClient = new QStashClient ({
 });
 
 export const sendEmail = async ({ 
-    email, 
-    subject, 
-    message 
+  email, 
+  subject, 
+  message,
 }: { 
     email: string; 
     subject: string; 
-    message: string 
+    message: string;
 }) => {
-    await qstashClient.publishJSON({
-        api: {
-          name: "email",
-          provider: resend({ token: config.env.resendToken }),
-        },
-        body: {
-          from: "Nabil <Hello.nabil>",
-          to: ["email"],
-          subject,
-          html: message,
-        },
-      });
+  await qstashClient.publishJSON({
+    api: {
+      name: "email",
+      provider: resend({ token: config.env.resendToken }),
+    },
+    body: {
+      from: "Nabil <Hello.nabil>",
+      to: [email],
+      subject,
+      html: message,
+    },
+  });
 }
 
     
