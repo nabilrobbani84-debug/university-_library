@@ -17,7 +17,20 @@ interface Book {
 interface AuthCredentials {
     fullName: string;
     email: string;
+    password: string;
     universityId: number;
     universityCard: string;
-    password: string;
+}
+
+interface BookParams { 
+    title: string;
+    author: string;
+    genre: string;
+    rating: number;              
+    coverUrl: string;
+    coverColor: string;
+    description: string;
+    totalCopies: number;
+    videoUrl: string;
+    summary: string;
 }
