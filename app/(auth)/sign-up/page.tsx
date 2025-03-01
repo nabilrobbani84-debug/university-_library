@@ -1,19 +1,22 @@
-import React from 'react'
-import AuthForm from '@/components/AuthForm';
-import { signUpSchema } from '@/lib/validations';
-import { signUp } from '@/lib/actions/auth';
+"use client";
 
-const page = () => (
-  
+import AuthForm from "@/components/AuthForm";
+import { signUpSchema } from "@/lib/validations";
+import { signUp } from "@/lib/actions/auth";
+
+const Page = () => (
   <AuthForm
-      type="SIGN_IN"
-      schema={signUpSchema}
-      defaultValues={{
-        email: "",
-        password: "",
+    type="SIGN_UP"
+    schema={signUpSchema}
+    defaultVamgaelues={{
+      email: "",
+      password: "",
+      fullName: "",
+      universityId: 0,
+      universityCard: "",
     }}
     onSubmit={signUp}
   />
 );
 
-export default page
+export default Page;
