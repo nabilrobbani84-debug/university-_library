@@ -21,7 +21,7 @@ const page = () => {
     <BookList title="Borrowed Books" books={sampleBooks} />
     </>
     
-  )
-}
+  );
+};
 
 export default page
