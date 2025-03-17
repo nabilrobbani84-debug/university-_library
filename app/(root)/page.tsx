@@ -14,10 +14,6 @@ const Home = async () => {
     .limit(10)
     .orderBy(desc(books.createdAt));
 
-  if (!latestBooks.length) {
-    return <p>No books available</p>;
-  }
-
   return (
     <>
       <BookOverview {...latestBooks[0]} userId={session?.user?.id || ""} />
