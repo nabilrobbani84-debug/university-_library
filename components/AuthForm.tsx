@@ -80,7 +80,6 @@ const AuthForm = <T extends FieldValues>({
           ? "Access the vast collection of resources, and stay updated"
           : "Please complete all fields and upload a valid university ID to gain access to the library"}
       </p>
-      
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
