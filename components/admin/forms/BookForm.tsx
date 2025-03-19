@@ -20,7 +20,6 @@ import { Button } from "@/components/ui/button";
 import FileUpload from "@/components/FileUpload";
 import ColorPicker from "@/components/admin/ColorPicker";
 import { createBook } from "@/lib/admin/actions/book";
-
 import { toast } from "@/hooks/use-toast";
 
 interface Props extends Partial<Book> {
