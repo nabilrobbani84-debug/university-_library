@@ -8,7 +8,7 @@ const Page = () => (
   <AuthForm
     type="SIGN_UP"
     schema={signUpSchema}
-    defaultVamgaelues={{
+    defaultValues={{
       email: "",
       password: "",
       fullName: "",

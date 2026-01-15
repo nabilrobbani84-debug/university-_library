@@ -14,6 +14,16 @@ const Home = async () => {
     .limit(10)
     .orderBy(desc(books.createdAt));
 
+  if (latestBooks.length === 0) {
+    return (
+        <BookList
+            title="Latest Books"
+            books={[]}
+            containerClassName="mt-28"
+        />
+    );
+  }
+
   return (
     <>
       <BookOverview {...latestBooks[0]} userId={session?.user?.id || ""} />

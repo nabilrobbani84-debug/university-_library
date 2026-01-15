@@ -22,11 +22,11 @@ const BookOverview = async ({
   id,
   userId,
 }: Props) => {
-  const [user] = await db
+  const user = userId ? (await db
     .select()
     .from(users)
     .where(eq(users.id, userId))
-    .limit(1);
+    .limit(1))[0] : null;
 
   const borrowingEligibility = {
     isEligible: availableCopies > 0 && user?.status === "APPROVED",

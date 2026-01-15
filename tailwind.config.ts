@@ -10,6 +10,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        xs: "480px",
+      },
+      backgroundImage: {
+        pattern: "url('/images/pattern.webp')",
+      },
+      fontFamily: {
+        "bebas-neue": ["var(--bebas-neue)"],
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -24,6 +33,7 @@ const config: Config = {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          admin: "#25388C",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -40,6 +50,40 @@ const config: Config = {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+        },
+        green: {
+          100: "#ECFDF5",
+          400: "#4C7B62",
+          500: "#2CC171",
+          800: "#027A48",
+        },
+        red: {
+          400: "#F46F70",
+          500: "#E27233",
+          800: "#EF3A4B",
+        },
+        blue: {
+          100: "#0047AB",
+        },
+        light: {
+          100: "#D6E0FF",
+          200: "#EED1AC",
+          300: "#F8F8FF",
+          400: "#EDF1F5",
+          500: "#8D8D8D",
+          600: "#F9FAFB",
+          700: "#E2E8F0",
+          800: "#F8FAFC",
+        },
+        dark: {
+          100: "#16191E",
+          200: "#3A354E",
+          300: "#232839",
+          400: "#1E293B",
+          500: "#0F172A",
+          600: "#333C5C",
+          700: "#464C6A",
+          800: "#1E293B",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
